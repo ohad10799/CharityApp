@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import BorrowModal from "../components/BorrowModal";
 
 export default function CharityDetails() {
   const { id } = useParams();
@@ -8,14 +9,15 @@ export default function CharityDetails() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [showBorrowModal, setShowBorrowModal] = useState(false);
+
   useEffect(() => {
     const loadData = async () => {
       try {
-        // פרטי עמותה
         const charityRes = await fetch(`http://localhost:3000/api/charities/${id}`);
         const charityData = await charityRes.json();
 
-        // פריטים של העמותה
         const itemsRes = await fetch(`http://localhost:3000/api/items?charityId=${id}`);
         const itemsData = await itemsRes.json();
 
@@ -30,6 +32,18 @@ export default function CharityDetails() {
 
     loadData();
   }, [id]);
+
+  const openBorrowModal = (item) => {
+    setSelectedItem(item);
+    setShowBorrowModal(true);
+  };
+
+  const markReturned = (itemId) => {
+    const updatedItems = items.map((item) =>
+      item.id === itemId ? { ...item, isLoaned: false } : item
+    );
+    setItems(updatedItems);
+  };
 
   if (loading) return <div style={{ padding: 20 }}>טוען...</div>;
   if (!charity) return <div>לא נמצאו נתונים עבור העמותה.</div>;
@@ -66,6 +80,38 @@ export default function CharityDetails() {
           >
             {item.isLoaned ? "מושאל" : "זמין"}
           </span>
+
+          <br /><br />
+
+          {!item.isLoaned ? (
+            <button
+              onClick={() => openBorrowModal(item)}
+              style={{
+                padding: "8px 12px",
+                background: "#007bff",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer"
+              }}
+            >
+              השאל פריט
+            </button>
+          ) : (
+            <button
+              onClick={() => markReturned(item.id)}
+              style={{
+                padding: "8px 12px",
+                background: "orange",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer"
+              }}
+            >
+              סמן כהוחזר
+            </button>
+          )}
         </div>
       ))}
 
@@ -102,6 +148,20 @@ export default function CharityDetails() {
         >
           Email
         </a>
+      )}
+
+      {showBorrowModal && (
+        <BorrowModal
+          item={selectedItem}
+          onClose={() => setShowBorrowModal(false)}
+          onBorrow={(itemId) => {
+            const updated = items.map(i =>
+              i.id === itemId ? { ...i, isLoaned: true } : i
+            );
+            setItems(updated);
+            setShowBorrowModal(false);
+          }}
+        />
       )}
     </div>
   );
