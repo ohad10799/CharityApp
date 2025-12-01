@@ -1,0 +1,118 @@
+/* SearchPage.css */
+
+.search-page-container {
+  min-height: 100vh;
+  background-color: #f8f9fa; /* רקע אפור בהיר מאוד ונעים */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl; /* חשוב מאוד לעברית! */
+}
+
+/* --- Navbar --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2193b0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: #ff6b6b;
+  color: white;
+}
+
+/* --- Hero Section (איזור החיפוש) --- */
+.hero-section {
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  padding: 50px 20px 70px; /* קצת יותר רווח למטה */
+  text-align: center;
+  color: white;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  box-shadow: 0 10px 20px rgba(33, 147, 176, 0.2);
+}
+
+.hero-title {
+  font-size: 36px;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+/* קונטיינר לחיפוש והפילטר */
+.search-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* רווח בין החיפוש לקטגוריה */
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* עיצוב אחיד לאינפוטים שנמצאים בתוך הקומפוננטות */
+.search-input-base {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  outline: none;
+  transition: 0.3s;
+}
+
+.search-input-base:focus {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  transform: translateY(-2px);
+}
+
+/* --- Results Section --- */
+.main-content {
+  max-width: 1200px;
+  margin: -30px auto 0; /* עולה קצת על הרקע הכחול */
+  padding: 0 20px 40px;
+}
+
+.section-wrapper {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom: 30px; /* רווח בין הסקשנים השונים */
+}
+
+.section-title {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* טיפול בהודעת "לא נמצאו תוצאות" */
+.no-results {
+  text-align: center;
+  color: #888;
+  padding: 40px;
+  font-size: 18px;
+}

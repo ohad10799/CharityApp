@@ -1,0 +1,115 @@
+/* WelcomePage.css */
+
+/* רקע כללי למסך - גרדיאנט כחול */
+.welcome-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* הכרטיס הלבן במרכז */
+.welcome-card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 350px;
+  max-width: 90%;
+}
+
+/* כותרות */
+.title {
+  margin-bottom: 10px;
+  font-size: 26px;
+  color: #333;
+  font-weight: bold;
+  font-family: sans-serif;
+}
+
+.subtitle {
+  margin-bottom: 25px;
+  font-size: 16px;
+  color: #666;
+  font-family: sans-serif;
+}
+
+/* שדות קלט (אינפוטים) */
+.input-field {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 14px;
+  background-color: #f9f9f9;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-field:focus {
+  border-color: #2193b0;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(33, 147, 176, 0.1);
+}
+
+/* כפתורים */
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2193b0;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background-color: #176b7d;
+}
+
+/* קישור תחתון (להרשמה/התחברות) */
+.link-text {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+.link-text a {
+  color: #2193b0;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.link-text a:hover {
+  text-decoration: underline;
+}
+
+/* הודעות שגיאה והצלחה */
+.message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.error {
+  background-color: #ffcdd2;
+  color: #c62828;
+}
+
+.success {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
