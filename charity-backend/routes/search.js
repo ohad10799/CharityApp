@@ -1,27 +1,43 @@
 const express = require('express');
 const router = express.Router();
+const pool = require('../db'); // מייבאים את החיבור לדאטה-בייס
 
-const ITEMS = [
-  { id: 1, title: "ספר ילדים", summary: "מצב חדש", category: "books" },
-  { id: 2, title: "מעיל לגברים", summary: "כמעט חדש", category: "clothes" },
-];
+router.get('/search', async (req, res) => {
+  try {
+    // שליפת הפרמטרים מה-URL
+    const query = req.query.query || "";
+    const category = req.query.category || "all";
 
-router.get('/search', (req, res) => {
-  const query = (req.query.query || "").toLowerCase();
-  const category = req.query.category || "all";
+    // 1. בניית השאילתה הבסיסית
+    let sql = "SELECT * FROM Items WHERE 1=1"; 
+    const params = [];
+    let paramIndex = 1;
 
-  const filtered = ITEMS.filter(item => {
-    const matchText =
-      item.title.toLowerCase().includes(query) ||
-      item.summary.toLowerCase().includes(query);
+    // 2. הוספת תנאי סינון לפי טקסט (אם המשתמש הקליד משהו)
+    if (query) {
+      // ILIKE בפוסטגרס אומר: חיפוש שלא רגיש לאותיות גדולות/קטנות
+      sql += ` AND (title ILIKE $${paramIndex} OR summary ILIKE $${paramIndex})`;
+      params.push(`%${query}%`); // הוספת % לחיפוש חלקי (כמו Contains)
+      paramIndex++;
+    }
 
-    const matchCategory =
-      category === "all" || item.category === category;
+    // 3. הוספת תנאי סינון לפי קטגוריה
+    if (category !== "all") {
+      sql += ` AND category = $${paramIndex}`;
+      params.push(category);
+      paramIndex++;
+    }
 
-    return matchText && matchCategory;
-  });
+    // 4. הרצת השאילתה מול הדאטה-בייס
+    const result = await pool.query(sql, params);
 
-  res.json({ items: filtered });
+    // החזרת התוצאות לריאקט
+    res.json(result.rows); // result.rows מכיל את המערך של הפריטים
+
+  } catch (err) {
+    console.error("Search Error:", err.message);
+    res.status(500).json({ error: "Server error fetching items" });
+  }
 });
 
 module.exports = router;

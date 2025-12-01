@@ -31,7 +31,7 @@ const params = new URLSearchParams();
 if (query) params.append("query", query);
 if (category !== "all") params.append("category", category);
 
-const res = await fetch(`http://localhost:3001/api/search?${params.toString()}`);
+const res = await fetch(`http://localhost:3000/api/search?${params.toString()}`);
 const data = await res.json();
 return data.items;
 }
