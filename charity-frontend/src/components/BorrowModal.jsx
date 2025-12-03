@@ -1,8 +1,20 @@
 export default function BorrowModal({ item, onClose, onBorrow }) {
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    onBorrow(item.id);
+    try {
+      // קריאה לשרת — סימון "מושאל"
+      await fetch("http://localhost:3000/api/items/borrow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId: item.id })
+      });
+
+      onBorrow(item.id);
+
+    } catch (err) {
+      console.error("Borrow error:", err);
+    }
   };
 
   return (
