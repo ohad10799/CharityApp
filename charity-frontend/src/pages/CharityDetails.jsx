@@ -38,11 +38,22 @@ export default function CharityDetails() {
     setShowBorrowModal(true);
   };
 
-  const markReturned = (itemId) => {
-    const updatedItems = items.map((item) =>
-      item.id === itemId ? { ...item, isLoaned: false } : item
-    );
-    setItems(updatedItems);
+  const markReturned = async (itemId) => {
+    try {
+      await fetch("http://localhost:3000/api/items/return", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId })
+      });
+
+      const updatedItems = items.map((item) =>
+        item.id === itemId ? { ...item, isLoaned: false } : item
+      );
+      setItems(updatedItems);
+
+    } catch (err) {
+      console.error("Return error:", err);
+    }
   };
 
   if (loading) return <div style={{ padding: 20 }}>טוען...</div>;
