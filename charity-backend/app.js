@@ -16,6 +16,8 @@ app.use("/api", authRoutes);
 const searchRoutes = require('./routes/search');
 app.use('/api', searchRoutes);
 
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
