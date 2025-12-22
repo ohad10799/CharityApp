@@ -18,7 +18,6 @@ router.get("/", async (req, res) => {
         }
 
         const result = await pool.query(query, params);
-
         res.json(result.rows);
 
     } catch (err) {
@@ -26,7 +25,6 @@ router.get("/", async (req, res) => {
         res.status(500).json({ success: false, message: "Server error" });
     }
 });
-
 
 // ===============================
 // BORROW ITEM
@@ -52,7 +50,6 @@ router.post("/borrow", async (req, res) => {
     }
 });
 
-
 // ===============================
 // RETURN ITEM
 // ===============================
@@ -73,30 +70,6 @@ router.post("/return", async (req, res) => {
 
     } catch (err) {
         console.error("RETURN ERROR:", err);
-        res.status(500).json({ success: false, message: "Server error" });
-    }
-});
-
-module.exports = router;
-
-router.get("/", async (req, res) => {
-    try {
-        const { charityId } = req.query;
-
-        let query = "SELECT * FROM Items";
-        let params = [];
-
-        if (charityId) {
-            query += " WHERE charityId = $1";
-            params.push(charityId);
-        }
-
-        const result = await pool.query(query, params);
-
-        res.json(result.rows);
-
-    } catch (err) {
-        console.error("ITEMS ERROR:", err);
         res.status(500).json({ success: false, message: "Server error" });
     }
 });
