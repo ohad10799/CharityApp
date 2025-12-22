@@ -1,18 +1,15 @@
-const { Pool } = require("pg");
 require("dotenv").config();
+const { Pool } = require("pg");
 
 const pool = new Pool({
-  // אנו משתמשים במשתנה האחד והיחיד שהגדרנו ב-Render
-  connectionString: process.env.DATABASE_URL,
-
-  // זה החלק הקריטי שהיה חסר!
-  // בלי זה, Supabase דוחה את החיבור שמגיע מ-Render
-  ssl: {
-    rejectUnauthorized: false,
-  },
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT
 });
 
-// --- בדיקת חיבור ---
+// --- הוספנו את החלק הזה לבדיקה ---
 pool.connect((err, client, release) => {
   if (err) {
     return console.error('Error acquiring client', err.stack);
@@ -25,6 +22,6 @@ pool.connect((err, client, release) => {
     console.log("Connected to Database Successfully!", result.rows);
   });
 });
-// -------------------
+// ----------------------------------
 
 module.exports = pool;
