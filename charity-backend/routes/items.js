@@ -3,12 +3,6 @@ const router = express.Router();
 const pool = require("../db");
 
 // ===============================
-// GET ITEMS (OPTIONAL FILTER)
-// ======================const express = require("express");
-const router = express.Router();
-const pool = require("../db");
-
-// ===============================
 // GET ITEMS (FILTER BY CHARITY)
 // ===============================
 router.get("/", async (req, res) => {
