@@ -2,28 +2,15 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
+
+app.use(cors());
 app.use(express.json());
-app.use(cors({
-    origin: "http://localhost:3001",   // או 5173 אם Vite
-    methods: "GET,POST",
-    credentials: true
-}));
 
-// ROUTES
 const authRoutes = require("./routes/auth");
-const searchRoutes = require('./routes/search');
-
-// ← הייבואים החדשים
-const charityRoutes = require("./routes/charities");
-const itemRoutes = require("./routes/items");
-
-// USE ROUTES
 app.use("/api", authRoutes);
-app.use("/api", searchRoutes);
 
-// ← הנתיבים החדשים בפועל
-app.use("/api/charities", charityRoutes);
-app.use("/api/items", itemRoutes);
+const searchRoutes = require('./routes/search');
+app.use('/api', searchRoutes);
 
 const PORT = process.env.PORT || 3000;
 
