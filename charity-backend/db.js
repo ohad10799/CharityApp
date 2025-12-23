@@ -1,12 +1,14 @@
 const { Pool } = require("pg");
 require("dotenv").config();
 
-const pool = new Pool({
-  // אנו משתמשים במשתנה האחד והיחיד שהגדרנו ב-Render
-  connectionString: process.env.DATABASE_URL,
+// שים כאן את הכתובת המלאה עם הסיסמה האמיתית שלך במקום process.env.DATABASE_URL
+// שים לב: זה רק לבדיקה! אל תשאיר את זה ככה קבוע.
+const connectionString = "postgres://postgres.bzueveenvrofiksrpzlmu:Kahlon0526703363@aws-1-ap-south-1.pooler.supabase.com:6543/postgres";
 
-  // זה החלק הקריטי שהיה חסר!
-  // בלי זה, Supabase דוחה את החיבור שמגיע מ-Render
+console.log("Testing specific connection string...");
+
+const pool = new Pool({
+  connectionString: connectionString,
   ssl: {
     rejectUnauthorized: false,
   },
@@ -15,7 +17,8 @@ const pool = new Pool({
 // --- בדיקת חיבור ---
 pool.connect((err, client, release) => {
   if (err) {
-    return console.error('Error acquiring client', err.stack);
+    // זה ידפיס לנו בדיוק למה הוא לא מתחבר
+    return console.error('CONNECTION ERROR DETAILS:', err);
   }
   client.query('SELECT NOW()', (err, result) => {
     release();
@@ -25,6 +28,5 @@ pool.connect((err, client, release) => {
     console.log("Connected to Database Successfully!", result.rows);
   });
 });
-// -------------------
 
 module.exports = pool;

@@ -9,24 +9,13 @@ app.use(cors({
     credentials: true
 }));
 
-// ROUTES
+
 const authRoutes = require("./routes/auth");
-const searchRoutes = require('./routes/search');
-
-// ← הייבואים החדשים
-const charityRoutes = require("./routes/charities");
-const itemRoutes = require("./routes/items");
-
-// USE ROUTES
 app.use("/api", authRoutes);
-app.use("/api", searchRoutes);
 
-// ← הנתיבים החדשים בפועל
-app.use("/api/charities", charityRoutes);
-app.use("/api/items", itemRoutes);
+const searchRoutes = require('./routes/search');
+app.use('/api', searchRoutes);
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
 });
