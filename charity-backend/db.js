@@ -3,8 +3,7 @@ require("dotenv").config();
 
 // שים כאן את הכתובת המלאה עם הסיסמה האמיתית שלך במקום process.env.DATABASE_URL
 // שים לב: זה רק לבדיקה! אל תשאיר את זה ככה קבוע.
-const connectionString = "postgres://postgres.bzueveenvrofiksrpzlmu:Kahlon0526703363@aws-1-ap-south-1.pooler.supabase.com:5432/postgres";
-
+const connectionString = "postgres://postgres.bzueveenrofiksrpzlmu:הסיסמה_שלך@aws-1-ap-south-1.pooler.supabase.com:5432/postgres";
 console.log("Testing specific connection string...");
 
 const pool = new Pool({
