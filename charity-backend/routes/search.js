@@ -32,7 +32,7 @@ router.get('/search', async (req, res) => {
     const result = await pool.query(sql, params);
 
     // החזרת התוצאות לריאקט
-    res.json(result.rows); // result.rows מכיל את המערך של הפריטים
+    res.json({ items: result.rows }); // Wrapping in items object for consistency
 
   } catch (err) {
     console.error("Search Error:", err.message);

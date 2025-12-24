@@ -18,6 +18,13 @@ export default function WelcomePage() {
         </button>
 
         <button
+          className="btn"
+          onClick={() => navigate("/items")}
+        >
+          ניהול פריטים
+        </button>
+
+        <button
           className="btn disabled"
           onClick={() => {}}
         >

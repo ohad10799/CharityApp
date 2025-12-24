@@ -12,6 +12,9 @@ app.use("/api", authRoutes);
 const searchRoutes = require('./routes/search');
 app.use('/api', searchRoutes);
 
+const itemsRoutes = require('./routes/items');
+app.use('/api/items', itemsRoutes);
+
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
