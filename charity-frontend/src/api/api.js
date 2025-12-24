@@ -40,3 +40,56 @@ export async function searchAPI(query, category) {
   const data = await res.json();
   return data.items;
 }
+
+// --- הוסף את החלק הזה לקובץ api.js ---
+
+// פונקציה להתחברות מנהל
+export const loginManager = async (credentials) => {
+  try {
+    // שים לב: וודא שהנתיב הזה (/api/managers/login) תואם לשרת שלך!
+    const response = await fetch('http://localhost:5000/api/managers/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(credentials),
+    });
+
+    const data = await response.json();
+
+    // נניח שהשרת מחזיר שדה success או token
+    if (response.ok) {
+      return { success: true, data };
+    } else {
+      return { success: false, error: data.message || "Manager login failed" };
+    }
+  } catch (error) {
+    console.error("Login error:", error);
+    return { success: false, error: "Server error" };
+  }
+};
+
+// פונקציה להרשמת מנהל
+export const registerManager = async (userData) => {
+  try {
+    // שים לב: וודא שהנתיב הזה (/api/managers/register) תואם לשרת שלך!
+    const response = await fetch('http://localhost:5000/api/managers/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(userData),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      return { success: true, data };
+    } else {
+      return { success: false, message: data.message || "Manager registration failed" };
+    }
+  } catch (error) {
+    console.error("Registration error:", error);
+    return { success: false, message: "Server error" };
+  }
+};
