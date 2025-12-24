@@ -1,5 +1,7 @@
 const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:3000";
 
+// --- פונקציות לקוח (User) ---
+
 export async function registerUser(data) {
   try {
     const response = await fetch(`${API_BASE_URL}/api/register`, {
@@ -41,13 +43,13 @@ export async function searchAPI(query, category) {
   return data.items;
 }
 
-// --- הוסף את החלק הזה לקובץ api.js ---
+// --- פונקציות מנהל (Manager) - מתוקן ---
 
 // פונקציה להתחברות מנהל
 export const loginManager = async (credentials) => {
   try {
-    // שים לב: וודא שהנתיב הזה (/api/managers/login) תואם לשרת שלך!
-    const response = await fetch('http://localhost:5000/api/managers/login', {
+    // תיקון: שימוש ב-API_BASE_URL במקום localhost
+    const response = await fetch(`${API_BASE_URL}/api/managers/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -57,7 +59,6 @@ export const loginManager = async (credentials) => {
 
     const data = await response.json();
 
-    // נניח שהשרת מחזיר שדה success או token
     if (response.ok) {
       return { success: true, data };
     } else {
@@ -72,8 +73,8 @@ export const loginManager = async (credentials) => {
 // פונקציה להרשמת מנהל
 export const registerManager = async (userData) => {
   try {
-    // שים לב: וודא שהנתיב הזה (/api/managers/register) תואם לשרת שלך!
-    const response = await fetch('http://localhost:5000/api/managers/register', {
+    // תיקון: שימוש ב-API_BASE_URL במקום localhost
+    const response = await fetch(`${API_BASE_URL}/api/managers/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
