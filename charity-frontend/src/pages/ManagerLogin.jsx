@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-// שים לב: תצטרך להוסיף את הפונקציה loginManager לקובץ ה-api שלך
 import { loginManager } from "../api/api";
 import "./WelcomePage.css";
 
@@ -28,12 +27,16 @@ export default function ManagerLogin() {
 
       // מעבר לדף הניהול החדש
       setTimeout(() => navigate("/manager-search"), 1000);
+    } else {
+      // הוספתי חזרה את הטיפול בשגיאה (שיהיה שלם)
+      setIsError(true);
+      setMessage(result.error || "Login failed");
     }
+  }; // <--- זה היה חסר! סגירת הפונקציה handleSubmit
 
   return (
     <div className="welcome-container">
       <div className="welcome-card">
-        {/* שיניתי מעט את הכותרת כדי שיהיה ברור שזה אזור מנהלים */}
         <h2 className="title">Manager Login</h2>
         <p className="subtitle">Please login to manage the system</p>
 
