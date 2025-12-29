@@ -18,13 +18,21 @@ router.post('/register', async (req, res) => {
 
     // 2. לוגיקה של עמותה (קיימת או חדשה)
     if (newCharity) {
-      // -- יצירת עמותה חדשה --
-      // כאן אנחנו יוצרים רשומה חדשה בטבלת charities ומקבלים את ה-ID החדש
-      const createCharity = await pool.query(
-        'INSERT INTO charities (title, summary, phone, email) VALUES ($1, $2, $3, $4) RETURNING id',
-        [newCharity.title, newCharity.summary, newCharity.phone, newCharity.email]
-      );
-      finalCharityId = createCharity.rows[0].id;
+      // -- יצירת עמותה חדשה עם ID ספציפי --
+      // תיקון: הוספנו את ה-id לשאילתה כדי להשתמש במספר שהמשתמש הזין
+      try {
+        const createCharity = await pool.query(
+          'INSERT INTO charities (id, title, summary, phone, email) VALUES ($1, $2, $3, $4, $5) RETURNING id',
+          [charityId, newCharity.title, newCharity.summary, newCharity.phone, newCharity.email]
+        );
+        finalCharityId = createCharity.rows[0].id;
+      } catch (err) {
+        // במקרה שמישהו אחר תפס את המספר הזה בדיוק באותו רגע
+        if (err.code === '23505') { // קוד שגיאה של כפילות ב-Postgres
+             return res.status(400).json({ message: "Charity ID already taken, please choose another." });
+        }
+        throw err;
+      }
     } else {
       // -- בדיקה אם עמותה קיימת --
       const charityCheck = await pool.query('SELECT id FROM charities WHERE id = $1', [charityId]);
@@ -75,14 +83,13 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ message: "Invalid email or password" });
     }
 
-    // החזרה של המנהל + ה-Charity ID שלו
     res.json({
       success: true,
       manager: {
         id: manager.id,
         name: manager.name,
         email: manager.email,
-        charity_id: manager.charity_id // חשוב מאוד להמשך
+        charity_id: manager.charity_id
       }
     });
 
@@ -95,7 +102,7 @@ router.post('/login', async (req, res) => {
 // --- שליפת פריטים של מנהל ספציפי ---
 router.get('/my-items', async (req, res) => {
   try {
-    const { charityId } = req.query; // נקבל את ה-ID מהפרונט
+    const { charityId } = req.query;
 
     if (!charityId) {
       return res.status(400).json({ error: "Missing charity ID" });
