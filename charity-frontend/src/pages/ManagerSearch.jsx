@@ -67,7 +67,7 @@ export default function ManagerSearch() {
     fetchItems(managerInfo.charity_id);
   };
 
-  // --- התיקון לסינון (Safe Filter) ---
+  // Safe Filter - תיקון לקריסה
   const filteredItems = items.filter(item => {
     const term = searchTerm.toLowerCase();
     const title = (item.title || "").toLowerCase();
@@ -76,17 +76,19 @@ export default function ManagerSearch() {
   });
 
   return (
-    // עיצוב הרקע הכחול (כמו WelcomePage) אבל מותאם לגלילה
     <div style={{
       minHeight: "100vh",
-      background: "linear-gradient(to right, #2193b0, #6dd5ed)",
+      background: "linear-gradient(to left, #2193b0, #6dd5ed)", // שיניתי כיוון גרדיאנט שיתאים ל-RTL
       padding: "20px",
-      fontFamily: "sans-serif"
+      fontFamily: "sans-serif",
+      // 👇 השינוי הגדול: יישור לימין לכל הדף 👇
+      direction: "rtl",
+      textAlign: "right"
     }}>
 
       <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
 
-        {/* כותרת עליונה - טקסט לבן */}
+        {/* כותרת עליונה */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px", borderBottom: "1px solid rgba(255,255,255,0.3)", paddingBottom: "15px" }}>
           <div>
             <h1 style={{ color: "#fff", margin: 0, textShadow: "0 2px 4px rgba(0,0,0,0.1)" }}>ניהול מלאי</h1>
@@ -94,6 +96,7 @@ export default function ManagerSearch() {
               מנהל: {managerInfo?.name} | גמ"ח: {managerInfo?.charity_id}
             </p>
           </div>
+          {/* הכפתור יהיה בצד שמאל בגלל ה-RTL */}
           <button onClick={handleLogout} className="btn" style={{ width: "auto", background: "#d9534f", padding: "8px 20px", border: "none", boxShadow: "0 4px 6px rgba(0,0,0,0.2)" }}>התנתק</button>
         </div>
 
@@ -127,7 +130,6 @@ export default function ManagerSearch() {
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
             {filteredItems.map((item) => (
-              // הכרטיסיות נשארות לבנות כדי לשמור על קריאות וקונטרסט
               <div key={item.id} className="welcome-card" style={{ width: "100%", padding: "20px", textAlign: "right", position: "relative", margin: 0 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                   <h3 style={{ margin: "0 0 10px 0", color: "#2193b0" }}>{item.title}</h3>
@@ -166,10 +168,10 @@ export default function ManagerSearch() {
           <div style={{
             position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
             backgroundColor: "rgba(0,0,0,0.6)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 1000,
-            backdropFilter: "blur(3px)" // אפקט טשטוש יפה לרקע
+            backdropFilter: "blur(3px)"
           }}>
             <div className="welcome-card" style={{ width: "400px", maxWidth: "90%", boxShadow: "0 10px 25px rgba(0,0,0,0.2)" }}>
-              <h2 className="title" style={{ color: "#333" }}>{isEditing ? "עריכת פריט" : "הוספת פריט חדש"}</h2>
+              <h2 className="title" style={{ color: "#333", textAlign: "right" }}>{isEditing ? "עריכת פריט" : "הוספת פריט חדש"}</h2>
 
               <form onSubmit={handleSave}>
                 <label style={{display: "block", textAlign: "right", marginBottom: "5px", fontWeight: "bold", color: "#555"}}>שם הפריט</label>
