@@ -17,11 +17,12 @@ export default function WelcomePage() {
           אני לקוח
         </button>
 
+        {/* עדכנתי את הכפתור הזה שיהיה פעיל ויפנה ללוגין מנהל */}
         <button
-          className="btn disabled"
-          onClick={() => {}}
+          className="btn"
+          onClick={() => navigate("/manager-login")}
         >
-          אני מנהל (בפיתוח)
+          אני מנהל
         </button>
       </div>
     </div>
