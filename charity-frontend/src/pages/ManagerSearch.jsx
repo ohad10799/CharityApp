@@ -73,11 +73,13 @@ export default function ManagerSearch() {
     fetchItems(managerInfo.charity_id); // רענון הרשימה
   };
 
-  // סינון הפריטים לפי החיפוש
-  const filteredItems = items.filter(item =>
-    item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    item.summary.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredItems = items.filter(item => {
+    const term = searchTerm.toLowerCase();
+    const title = (item.title || "").toLowerCase();     // הגנה: אם אין כותרת, נשתמש בטקסט ריק
+    const summary = (item.summary || "").toLowerCase(); // הגנה: אם אין תיאור, נשתמש בטקסט ריק
+
+    return title.includes(term) || summary.includes(term);
+  });
 
   return (
     <div style={{ padding: "20px", maxWidth: "1000px", margin: "0 auto", fontFamily: "sans-serif" }}>
