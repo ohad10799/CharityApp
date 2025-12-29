@@ -22,13 +22,13 @@ export default function ManagerLogin() {
     if (result.success) {
       setIsError(false);
       setMessage("Manager Login successful!");
-      // מעבר לדף הבית של המנהל (נניח שהוא נקרא /manager-dashboard)
-      setTimeout(() => navigate("/manager-dashboard"), 1000);
-    } else {
-      setIsError(true);
-      setMessage(result.error || "Login failed");
+
+      // שמירת פרטי המנהל בדפדפן כדי שנדע מי הוא בדף הבא
+      localStorage.setItem("manager", JSON.stringify(result.data.manager));
+
+      // מעבר לדף הניהול החדש
+      setTimeout(() => navigate("/manager-search"), 1000);
     }
-  };
 
   return (
     <div className="welcome-container">

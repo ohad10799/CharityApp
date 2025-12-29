@@ -42,55 +42,53 @@ export async function searchAPI(query, category) {
   const data = await res.json();
   return data.items;
 }
+// --- פונקציות מנהל ---
 
-// --- פונקציות מנהל (Manager) - מתוקן ---
-
-// פונקציה להתחברות מנהל
 export const loginManager = async (credentials) => {
   try {
-    // תיקון: שימוש ב-API_BASE_URL במקום localhost
     const response = await fetch(`${API_BASE_URL}/api/managers/login`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials),
     });
-
     const data = await response.json();
-
-    if (response.ok) {
-      return { success: true, data };
-    } else {
-      return { success: false, error: data.message || "Manager login failed" };
-    }
+    if (response.ok) return { success: true, data };
+    return { success: false, error: data.message };
   } catch (error) {
-    console.error("Login error:", error);
     return { success: false, error: "Server error" };
   }
 };
 
-// פונקציה להרשמת מנהל
 export const registerManager = async (userData) => {
   try {
-    // תיקון: שימוש ב-API_BASE_URL במקום localhost
     const response = await fetch(`${API_BASE_URL}/api/managers/register`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(userData),
     });
 
     const data = await response.json();
 
-    if (response.ok) {
-      return { success: true, data };
-    } else {
-      return { success: false, message: data.message || "Manager registration failed" };
+    // טיפול במקרה של 404 (עמותה לא נמצאה)
+    if (response.status === 404 && data.code === "CHARITY_NOT_FOUND") {
+      return { success: false, isCharityError: true, message: data.message };
     }
+
+    if (response.ok) return { success: true, data };
+    return { success: false, message: data.message };
   } catch (error) {
-    console.error("Registration error:", error);
     return { success: false, message: "Server error" };
+  }
+};
+
+// פונקציה חדשה: שליפת פריטים לפי עמותה
+export const getManagerItems = async (charityId) => {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/managers/my-items?charityId=${charityId}`);
+    if (!res.ok) throw new Error("Failed to fetch");
+    return await res.json();
+  } catch (error) {
+    console.error(error);
+    return [];
   }
 };
