@@ -7,11 +7,10 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import CharityDetails from "./pages/CharityDetails";
 
-// --- הוספת הייבוא לדפים החדשים של המנהל ---
+// דפים של המנהל
 import ManagerLogin from "./pages/ManagerLogin";
 import ManagerRegister from "./pages/ManagerRegister";
-// הערה: אם עדיין לא יצרת את דף הדשבורד, אל תוסיף את השורה הבאה עדיין כדי לא לקבל שגיאה
-// import ManagerDashboard from "./pages/ManagerDashboard";
+import ManagerSearch from "./pages/ManagerSearch"; // <-- הוספנו את זה (1)
 
 function App() {
   return (
@@ -24,12 +23,12 @@ function App() {
         <Route path="/search" element={<Search />} />
         <Route path="/charities/:id" element={<CharityDetails />} />
 
-        {/* --- נתיבים למנהלים (החדשים) --- */}
+        {/* נתיבים למנהלים */}
         <Route path="/manager-login" element={<ManagerLogin />} />
         <Route path="/manager-register" element={<ManagerRegister />} />
 
-        {/* נתיב לדשבורד מנהל - תוסיף את זה רק כשיש לך את הקובץ מוכן */}
-        {/* <Route path="/manager-dashboard" element={<ManagerDashboard />} /> */}
+        {/* הדף החדש של המנהל אחרי התחברות */}
+        <Route path="/manager-search" element={<ManagerSearch />} /> {/* <-- הוספנו את זה (2) */}
 
       </Routes>
     </Router>
