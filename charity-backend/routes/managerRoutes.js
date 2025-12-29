@@ -120,4 +120,52 @@ router.get('/my-items', async (req, res) => {
   }
 });
 
+// --- הוספת פריט חדש ---
+router.post('/add-item', async (req, res) => {
+  try {
+    const { title, summary, category, charityId } = req.body;
+
+    // שאילתת הוספה
+    await pool.query(
+      'INSERT INTO items (title, summary, category, charityid) VALUES ($1, $2, $3, $4)',
+      [title, summary, category, charityId]
+    );
+
+    res.json({ success: true, message: "Item added successfully" });
+  } catch (err) {
+    console.error("Add Item Error:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+// --- עדכון פריט קיים ---
+router.put('/update-item/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { title, summary, category } = req.body;
+
+    await pool.query(
+      'UPDATE items SET title = $1, summary = $2, category = $3 WHERE id = $4',
+      [title, summary, category, id]
+    );
+
+    res.json({ success: true, message: "Item updated successfully" });
+  } catch (err) {
+    console.error("Update Item Error:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+// --- מחיקת פריט ---
+router.delete('/delete-item/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await pool.query('DELETE FROM items WHERE id = $1', [id]);
+    res.json({ success: true, message: "Item deleted successfully" });
+  } catch (err) {
+    console.error("Delete Item Error:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
 module.exports = router;
