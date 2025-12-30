@@ -30,17 +30,33 @@ export async function loginUser(data) {
   }
 }
 
-export async function searchAPI(query, category) {
+// --- עדכון פונקציית החיפוש הקיימת ---
+export async function searchAPI(filters) {
   const params = new URLSearchParams();
 
-  if (query) params.append("query", query);
-  if (category !== "all") params.append("category", category);
+  if (filters.query) params.append("query", filters.query);
+  if (filters.category && filters.category !== "all") params.append("category", filters.category);
+  if (filters.charityId && filters.charityId !== "all") params.append("charityId", filters.charityId);
+  if (filters.status && filters.status !== "all") params.append("status", filters.status);
 
-  const res = await fetch(
-    `${API_BASE_URL}/api/search?${params.toString()}`
-  );
-  const data = await res.json();
-  return data.items;
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/search?${params.toString()}`);
+    return await res.json();
+  } catch (error) {
+    console.error("Search API Error:", error);
+    return [];
+  }
+}
+
+// --- פונקציה חדשה: קבלת רשימת עמותות לסינון ---
+export async function getCharitiesList() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/charities-list`);
+    return await res.json();
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
 }
 // --- פונקציות מנהל ---
 
