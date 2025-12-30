@@ -148,3 +148,15 @@ export const deleteItem = async (id) => {
     return { success: false, error: "Server error" };
   }
 };
+
+// --- פונקציה זמנית למילוי נתונים ---
+export const seedDatabase = async () => {
+  try {
+    // שים לב: הנתיב חייב להיות תואם למה שהגדרנו בשרת
+    const response = await fetch(`${API_BASE_URL}/api/managers/seed-database`);
+    return response.ok; // מחזיר אמת אם הצליח (status 200-299)
+  } catch (error) {
+    console.error("Seed error:", error);
+    return false;
+  }
+};
