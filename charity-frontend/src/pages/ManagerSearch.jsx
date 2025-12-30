@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { getManagerItems, addItem, updateItem, deleteItem, seedDatabase } from "../api/api";
+// הסרנו את seedDatabase מהשורה הזו
+import { getManagerItems, addItem, updateItem, deleteItem } from "../api/api";
 import "./WelcomePage.css";
 
 export default function ManagerSearch() {
@@ -12,10 +13,10 @@ export default function ManagerSearch() {
   const [showModal, setShowModal] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
 
-  // הוספנו את isLoaned ל-State של הטופס
+  // State לטופס
   const [currentItem, setCurrentItem] = useState({ id: null, title: "", summary: "", category: "", isLoaned: false });
 
-  const [isSeeding, setIsSeeding] = useState(false);
+  // נמחק ה-State של isSeeding
 
   useEffect(() => {
     const storedManager = localStorage.getItem("manager");
@@ -38,45 +39,25 @@ export default function ManagerSearch() {
     navigate("/manager-login");
   };
 
-  const handleSeed = async () => {
-    if (window.confirm("האם להוסיף 20 מוצרים פיקטיביים למאגר?")) {
-      setIsSeeding(true);
-      const success = await seedDatabase();
-      if (success) {
-        alert("המוצרים נוספו בהצלחה!");
-        fetchItems(managerInfo.charity_id);
-      } else {
-        alert("הייתה בעיה בהוספת המוצרים.");
-      }
-      setIsSeeding(false);
-    }
-  };
+  // נמחקה הפונקציה handleSeed
 
-  // --- פונקציה חדשה: שינוי סטטוס מהיר בלחיצת כפתור ---
   const handleToggleStatus = async (item) => {
-    // יצירת אובייקט מעודכן עם סטטוס הפוך
     const updatedItem = {
       ...item,
-      isLoaned: !item.isloaned // הופך מ-true ל-false וההפך
+      isLoaned: !item.isloaned
     };
-
-    // שליחה לשרת
     await updateItem(item.id, updatedItem);
-
-    // רענון הרשימה כדי לראות את השינוי
     fetchItems(managerInfo.charity_id);
   };
 
   const openAddModal = () => {
     setIsEditing(false);
-    // ברירת מחדל למוצר חדש: לא מושאל
     setCurrentItem({ id: null, title: "", summary: "", category: "", isLoaned: false });
     setShowModal(true);
   };
 
   const openEditModal = (item) => {
     setIsEditing(true);
-    // טעינת הנתונים כולל הסטטוס
     setCurrentItem({
       ...item,
       isLoaned: item.isloaned
@@ -150,20 +131,13 @@ export default function ManagerSearch() {
             + הוסף פריט
           </button>
 
-          <button
-            className="btn"
-            onClick={handleSeed}
-            disabled={isSeeding}
-            style={{ width: "auto", margin: 0, background: "#9b59b6", border: "none", boxShadow: "0 4px 6px rgba(0,0,0,0.1)" }}
-          >
-            {isSeeding ? "ממלא..." : "🪄 מלא בדמו"}
-          </button>
+          {/* נמחק כפתור הקסם למילוי נתונים */}
         </div>
 
         {filteredItems.length === 0 ? (
           <div style={{ textAlign: "center", marginTop: "50px", color: "rgba(255,255,255,0.8)" }}>
             <h3>אין פריטים להצגה</h3>
-            <p>הוסף פריטים חדשים או לחץ על "מלא בדמו" למילוי מהיר</p>
+            <p>הוסף פריטים חדשים לרשימה</p>
           </div>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
@@ -172,7 +146,6 @@ export default function ManagerSearch() {
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                   <h3 style={{ margin: "0 0 10px 0", color: "#2193b0" }}>{item.title}</h3>
-                  {/* תגית סטטוס (כמו אצל הלקוח) */}
                   <span style={{
                     fontSize: "12px",
                     background: item.isloaned ? "#e74c3c" : "#2ecc71",
@@ -195,19 +168,16 @@ export default function ManagerSearch() {
                   {item.summary || "אין תיאור"}
                 </p>
 
-                {/* שורת הכפתורים */}
                 <div style={{ display: "flex", gap: "10px", marginTop: "15px", flexWrap: "wrap" }}>
-
-                  {/* כפתור שינוי סטטוס החדש */}
                   <button
                     className="btn"
                     onClick={() => handleToggleStatus(item)}
                     style={{
                       margin: 0,
-                      background: item.isloaned ? "#2ecc71" : "#34495e", // ירוק אם רוצה להחזיר, כהה אם רוצה להשאיל
+                      background: item.isloaned ? "#2ecc71" : "#34495e",
                       fontSize: "14px",
                       padding: "8px",
-                      flex: "1 1 100%" // תופס שורה שלמה
+                      flex: "1 1 100%"
                     }}
                   >
                     {item.isloaned ? "🔄 סמן כהוחזר (פנוי)" : "🤝 סמן כמושאל"}
@@ -274,7 +244,6 @@ export default function ManagerSearch() {
                   onChange={(e) => setCurrentItem({...currentItem, summary: e.target.value})}
                 />
 
-                {/* אפשרות לערוך סטטוס גם בתוך המודל */}
                 <div style={{ marginBottom: "15px", textAlign: "right" }}>
                   <label style={{ fontWeight: "bold", color: "#555", display: "flex", alignItems: "center", gap: "10px" }}>
                     <input
