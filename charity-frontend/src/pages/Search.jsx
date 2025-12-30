@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { searchAPI, getCharitiesList } from "../api/api";
-import "./WelcomePage.css"; // שימוש בעיצוב הקיים
+import "./WelcomePage.css";
 
 export default function Search() {
-  // State לתוצאות ולמסננים
   const [items, setItems] = useState([]);
   const [charities, setCharities] = useState([]);
 
@@ -12,13 +11,11 @@ export default function Search() {
     query: "",
     category: "all",
     charityId: "all",
-    status: "all" // all, available, loaned
+    status: "all"
   });
 
-  // State למודאל (פרטים מלאים)
   const [selectedItem, setSelectedItem] = useState(null);
 
-  // טעינה ראשונית: רשימת עמותות + חיפוש ברירת מחדל
   useEffect(() => {
     loadCharities();
     performSearch();
@@ -34,7 +31,6 @@ export default function Search() {
     setItems(results);
   };
 
-  // הפעלת חיפוש בכל שינוי בפילטרים (חוץ מטקסט חופשי שנחכה ללחיצה או Enter)
   useEffect(() => {
     performSearch();
   }, [filters.category, filters.charityId, filters.status]);
@@ -58,62 +54,99 @@ export default function Search() {
       fontFamily: "sans-serif"
     }}>
 
-      <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
+      <div style={{ maxWidth: "1200px", margin: "0 auto" }}> {/* הרחבתי קצת את הקונטיינר הראשי */}
 
-        {/* כותרת וכפתור חזרה */}
+        {/* כותרת וכפתור חזרה (אדום) */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px" }}>
-          <h1 style={{ color: "#fff", margin: 0 }}>חיפוש מוצרים</h1>
-          <Link to="/" className="btn" style={{ width: "auto", background: "rgba(255,255,255,0.2)", border: "1px solid white" }}>
-            התנתק
+          <h1 style={{ color: "#fff", margin: 0, textShadow: "0 2px 4px rgba(0,0,0,0.1)" }}>חיפוש מוצרים</h1>
+
+          {/* 👇 הכפתור האדום החדש 👇 */}
+          <Link to="/" className="btn" style={{
+            width: "auto",
+            background: "#d9534f", // צבע אדום כמו אצל המנהל
+            border: "none",
+            boxShadow: "0 4px 6px rgba(0,0,0,0.2)",
+            padding: "10px 25px"
+          }}>
+            יציאה
           </Link>
         </div>
 
-        {/* --- אזור הסינון והחיפוש --- */}
-        <div className="welcome-card" style={{ padding: "20px", marginBottom: "30px" }}>
-          <form onSubmit={handleSearchSubmit} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "15px" }}>
+        {/* --- אזור הסינון והחיפוש (עיצוב חדש - פס רחב) --- */}
+        <div style={{
+          background: "rgba(255, 255, 255, 0.15)", // רקע שקוף-לבן עדין
+          backdropFilter: "blur(10px)", // אפקט זכוכית
+          padding: "20px",
+          borderRadius: "12px",
+          marginBottom: "30px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.1)"
+        }}>
+          <form onSubmit={handleSearchSubmit} style={{
+            display: "flex",
+            gap: "15px",
+            flexWrap: "wrap", // מאפשר שבירת שורה במסכים קטנים
+            alignItems: "center"
+          }}>
 
-            {/* חיפוש טקסט */}
-            <input
-              className="input-field"
-              name="query"
-              placeholder="🔍 מה אתה מחפש?"
-              value={filters.query}
-              onChange={handleChange}
-              style={{ margin: 0 }}
-            />
+            {/* חיפוש טקסט - מקבל יותר מקום */}
+            <div style={{ flex: 2, minWidth: "250px" }}>
+              <input
+                className="input-field"
+                name="query"
+                placeholder="🔍 מה אתה מחפש?"
+                value={filters.query}
+                onChange={handleChange}
+                style={{ margin: 0, width: "100%", background: "#fff" }}
+              />
+            </div>
 
             {/* קטגוריה */}
-            <select className="input-field" name="category" value={filters.category} onChange={handleChange} style={{ margin: 0 }}>
-              <option value="all">כל הקטגוריות</option>
-              <option value="ריהוט">ריהוט</option>
-              <option value="מוצרי חשמל">מוצרי חשמל</option>
-              <option value="בגדים">בגדים</option>
-              <option value="תינוקות">תינוקות</option>
-              <option value="אחר">אחר</option>
-            </select>
+            <div style={{ flex: 1, minWidth: "150px" }}>
+              <select className="input-field" name="category" value={filters.category} onChange={handleChange} style={{ margin: 0, width: "100%", background: "#fff" }}>
+                <option value="all">כל הקטגוריות</option>
+                <option value="ריהוט">ריהוט</option>
+                <option value="מוצרי חשמל">מוצרי חשמל</option>
+                <option value="בגדים">בגדים</option>
+                <option value="תינוקות">תינוקות</option>
+                <option value="אחר">אחר</option>
+              </select>
+            </div>
 
             {/* גמ"ח ספציפי */}
-            <select className="input-field" name="charityId" value={filters.charityId} onChange={handleChange} style={{ margin: 0 }}>
-              <option value="all">כל הגמ"חים</option>
-              {charities.map(c => (
-                <option key={c.id} value={c.id}>{c.title}</option>
-              ))}
-            </select>
+            <div style={{ flex: 1, minWidth: "150px" }}>
+              <select className="input-field" name="charityId" value={filters.charityId} onChange={handleChange} style={{ margin: 0, width: "100%", background: "#fff" }}>
+                <option value="all">כל הגמ"חים</option>
+                {charities.map(c => (
+                  <option key={c.id} value={c.id}>{c.title}</option>
+                ))}
+              </select>
+            </div>
 
-            {/* סטטוס (פנוי/הושאל) */}
-            <select className="input-field" name="status" value={filters.status} onChange={handleChange} style={{ margin: 0 }}>
-              <option value="all">כל הסטטוסים</option>
-              <option value="available">✅ זמין להשאלה</option>
-              <option value="loaned">❌ הושאל כבר</option>
-            </select>
+            {/* סטטוס */}
+            <div style={{ flex: 1, minWidth: "150px" }}>
+              <select className="input-field" name="status" value={filters.status} onChange={handleChange} style={{ margin: 0, width: "100%", background: "#fff" }}>
+                <option value="all">כל הסטטוסים</option>
+                <option value="available">✅ זמין להשאלה</option>
+                <option value="loaned">❌ הושאל כבר</option>
+              </select>
+            </div>
 
-            <button type="submit" className="btn" style={{ margin: 0, background: "#2ecc71" }}>חפש</button>
+            {/* כפתור חיפוש */}
+            <button type="submit" className="btn" style={{
+              width: "auto",
+              margin: 0,
+              background: "#2ecc71",
+              minWidth: "100px",
+              boxShadow: "0 4px 6px rgba(0,0,0,0.1)"
+            }}>
+              חפש
+            </button>
           </form>
         </div>
 
-        {/* --- תוצאות החיפוש --- */}
+        {/* --- תוצאות החיפוש (ללא שינוי) --- */}
         {items.length === 0 ? (
-          <div style={{ textAlign: "center", color: "rgba(255,255,255,0.8)", marginTop: "50px" }}>
+          <div style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", marginTop: "50px" }}>
             <h3>לא נמצאו פריטים תואמים לחיפוש</h3>
           </div>
         ) : (
@@ -125,7 +158,6 @@ export default function Search() {
                 style={{ width: "100%", padding: "20px", position: "relative", margin: 0, cursor: "pointer", transition: "transform 0.2s" }}
                 onClick={() => setSelectedItem(item)}
               >
-                {/* תגית סטטוס */}
                 <div style={{
                   position: "absolute", top: "10px", left: "10px",
                   background: item.isloaned ? "#e74c3c" : "#2ecc71",
@@ -142,7 +174,7 @@ export default function Search() {
                   <strong>שייך ל:</strong> {item.charity_name}
                 </p>
 
-                <button className="btn" style={{ marginTop: "15px", padding: "5px", fontSize: "14px", background: "#3498db" }}>
+                <button className="btn" style={{ marginTop: "15px", padding: "8px", fontSize: "14px", background: "#3498db" }}>
                   פרטים נוספים
                 </button>
               </div>
@@ -150,7 +182,7 @@ export default function Search() {
           </div>
         )}
 
-        {/* --- מודאל לפרטים מלאים --- */}
+        {/* --- מודאל לפרטים מלאים (ללא שינוי) --- */}
         {selectedItem && (
           <div style={{
             position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
@@ -161,7 +193,7 @@ export default function Search() {
             <div
               className="welcome-card"
               style={{ width: "500px", maxWidth: "90%", maxHeight: "90vh", overflowY: "auto", position: "relative" }}
-              onClick={(e) => e.stopPropagation()} // מניעת סגירה בלחיצה על המודאל עצמו
+              onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedItem(null)}
