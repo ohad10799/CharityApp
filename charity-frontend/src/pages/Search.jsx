@@ -64,7 +64,7 @@ export default function Search() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px" }}>
           <h1 style={{ color: "#fff", margin: 0 }}>חיפוש מוצרים</h1>
           <Link to="/" className="btn" style={{ width: "auto", background: "rgba(255,255,255,0.2)", border: "1px solid white" }}>
-            חזרה לבית
+            התנתק
           </Link>
         </div>
 
