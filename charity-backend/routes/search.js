@@ -1,38 +1,68 @@
 const express = require('express');
 const router = express.Router();
-const pool = require('../db'); // מייבאים את החיבור לדאטה-בייס
+const pool = require('../db');
 
+// שליפת רשימת העמותות (עבור ה-Dropdown של הסינון)
+router.get('/charities-list', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT id, title FROM charities ORDER BY title ASC');
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+// החיפוש הראשי
 router.get('/search', async (req, res) => {
   try {
-    // שליפת הפרמטרים מה-URL
-    const query = req.query.query || "";
-    const category = req.query.category || "all";
+    const { query, category, charityId, status } = req.query;
 
-    // 1. בניית השאילתה הבסיסית
-    let sql = "SELECT * FROM Items WHERE 1=1"; 
+    // שאילתה בסיסית: חיבור בין פריטים לעמותות כדי לקבל את שם הגמ"ח
+    let sql = `
+      SELECT i.*, c.title as charity_name, c.phone as charity_phone, c.email as charity_email
+      FROM items i
+      JOIN charities c ON i.charityid = c.id
+      WHERE 1=1
+    `;
+
     const params = [];
     let paramIndex = 1;
 
-    // 2. הוספת תנאי סינון לפי טקסט (אם המשתמש הקליד משהו)
+    // 1. סינון טקסט (שם או תיאור)
     if (query) {
-      // ILIKE בפוסטגרס אומר: חיפוש שלא רגיש לאותיות גדולות/קטנות
-      sql += ` AND (title ILIKE $${paramIndex} OR summary ILIKE $${paramIndex})`;
-      params.push(`%${query}%`); // הוספת % לחיפוש חלקי (כמו Contains)
+      sql += ` AND (i.title ILIKE $${paramIndex} OR i.summary ILIKE $${paramIndex})`;
+      params.push(`%${query}%`);
       paramIndex++;
     }
 
-    // 3. הוספת תנאי סינון לפי קטגוריה
-    if (category !== "all") {
-      sql += ` AND category = $${paramIndex}`;
+    // 2. סינון קטגוריה
+    if (category && category !== "all") {
+      sql += ` AND i.category = $${paramIndex}`;
       params.push(category);
       paramIndex++;
     }
 
-    // 4. הרצת השאילתה מול הדאטה-בייס
-    const result = await pool.query(sql, params);
+    // 3. סינון לפי גמ"ח ספציפי
+    if (charityId && charityId !== "all") {
+      sql += ` AND i.charityid = $${paramIndex}`;
+      params.push(charityId);
+      paramIndex++;
+    }
 
-    // החזרת התוצאות לריאקט
-    res.json(result.rows); // result.rows מכיל את המערך של הפריטים
+    // 4. סינון לפי סטטוס (פנוי / הושאל)
+    if (status && status !== "all") {
+      // אם הסטטוס הוא "available", אנחנו רוצים ש-isloaned יהיה false (או null)
+      const isLoaned = status === "loaned";
+      sql += ` AND i.isloaned = $${paramIndex}`;
+      params.push(isLoaned);
+      paramIndex++;
+    }
+
+    sql += ` ORDER BY i.id DESC`;
+
+    const result = await pool.query(sql, params);
+    res.json(result.rows);
 
   } catch (err) {
     console.error("Search Error:", err.message);
