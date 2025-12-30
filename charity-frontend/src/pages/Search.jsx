@@ -54,16 +54,15 @@ export default function Search() {
       fontFamily: "sans-serif"
     }}>
 
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}> {/* הרחבתי קצת את הקונטיינר הראשי */}
+      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
 
-        {/* כותרת וכפתור חזרה (אדום) */}
+        {/* כותרת וכפתור חזרה */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px" }}>
           <h1 style={{ color: "#fff", margin: 0, textShadow: "0 2px 4px rgba(0,0,0,0.1)" }}>חיפוש מוצרים</h1>
 
-          {/* 👇 הכפתור האדום החדש 👇 */}
           <Link to="/" className="btn" style={{
             width: "auto",
-            background: "#d9534f", // צבע אדום כמו אצל המנהל
+            background: "#d9534f",
             border: "none",
             boxShadow: "0 4px 6px rgba(0,0,0,0.2)",
             padding: "10px 25px"
@@ -72,10 +71,10 @@ export default function Search() {
           </Link>
         </div>
 
-        {/* --- אזור הסינון והחיפוש (עיצוב חדש - פס רחב) --- */}
+        {/* --- אזור הסינון והחיפוש --- */}
         <div style={{
-          background: "rgba(255, 255, 255, 0.15)", // רקע שקוף-לבן עדין
-          backdropFilter: "blur(10px)", // אפקט זכוכית
+          background: "rgba(255, 255, 255, 0.15)",
+          backdropFilter: "blur(10px)",
           padding: "20px",
           borderRadius: "12px",
           marginBottom: "30px",
@@ -84,11 +83,10 @@ export default function Search() {
           <form onSubmit={handleSearchSubmit} style={{
             display: "flex",
             gap: "15px",
-            flexWrap: "wrap", // מאפשר שבירת שורה במסכים קטנים
+            flexWrap: "wrap",
             alignItems: "center"
           }}>
 
-            {/* חיפוש טקסט - מקבל יותר מקום */}
             <div style={{ flex: 2, minWidth: "250px" }}>
               <input
                 className="input-field"
@@ -100,7 +98,6 @@ export default function Search() {
               />
             </div>
 
-            {/* קטגוריה */}
             <div style={{ flex: 1, minWidth: "150px" }}>
               <select className="input-field" name="category" value={filters.category} onChange={handleChange} style={{ margin: 0, width: "100%", background: "#fff" }}>
                 <option value="all">כל הקטגוריות</option>
@@ -112,7 +109,6 @@ export default function Search() {
               </select>
             </div>
 
-            {/* גמ"ח ספציפי */}
             <div style={{ flex: 1, minWidth: "150px" }}>
               <select className="input-field" name="charityId" value={filters.charityId} onChange={handleChange} style={{ margin: 0, width: "100%", background: "#fff" }}>
                 <option value="all">כל הגמ"חים</option>
@@ -122,7 +118,6 @@ export default function Search() {
               </select>
             </div>
 
-            {/* סטטוס */}
             <div style={{ flex: 1, minWidth: "150px" }}>
               <select className="input-field" name="status" value={filters.status} onChange={handleChange} style={{ margin: 0, width: "100%", background: "#fff" }}>
                 <option value="all">כל הסטטוסים</option>
@@ -131,7 +126,6 @@ export default function Search() {
               </select>
             </div>
 
-            {/* כפתור חיפוש */}
             <button type="submit" className="btn" style={{
               width: "auto",
               margin: 0,
@@ -144,7 +138,7 @@ export default function Search() {
           </form>
         </div>
 
-        {/* --- תוצאות החיפוש (ללא שינוי) --- */}
+        {/* --- תוצאות החיפוש --- */}
         {items.length === 0 ? (
           <div style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", marginTop: "50px" }}>
             <h3>לא נמצאו פריטים תואמים לחיפוש</h3>
@@ -182,7 +176,7 @@ export default function Search() {
           </div>
         )}
 
-        {/* --- מודאל לפרטים מלאים (ללא שינוי) --- */}
+        {/* --- מודאל לפרטים מלאים --- */}
         {selectedItem && (
           <div style={{
             position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
@@ -224,11 +218,14 @@ export default function Search() {
 
               <h3 style={{ fontSize: "18px", color: "#333" }}>צור קשר להשאלה:</h3>
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+
+                {/* 👇 השינוי כאן: הצגת המספר בכפתור 👇 */}
                 {selectedItem.charity_phone && (
-                   <a href={`tel:${selectedItem.charity_phone}`} className="btn" style={{ flex: 1, background: "#2ecc71", textDecoration: "none", textAlign: "center" }}>
-                     📞 חייג לגמ"ח
+                   <a href={`tel:${selectedItem.charity_phone}`} className="btn" style={{ flex: 1, background: "#2ecc71", textDecoration: "none", textAlign: "center", direction: "ltr" }}>
+                     📞 {selectedItem.charity_phone}
                    </a>
                 )}
+
                 {selectedItem.charity_email && (
                    <a href={`mailto:${selectedItem.charity_email}`} className="btn" style={{ flex: 1, background: "#3498db", textDecoration: "none", textAlign: "center" }}>
                      📧 שלח אימייל
