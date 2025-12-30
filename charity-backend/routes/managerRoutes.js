@@ -104,11 +104,14 @@ router.post('/add-item', async (req, res) => {
 router.put('/update-item/:id', async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, summary, category } = req.body;
+    // הוספנו את isLoaned לרשימת השדות
+    const { title, summary, category, isLoaned } = req.body;
+
     await pool.query(
-      'UPDATE items SET title = $1, summary = $2, category = $3 WHERE id = $4',
-      [title, summary, category, id]
+      'UPDATE items SET title = $1, summary = $2, category = $3, isloaned = $4 WHERE id = $5',
+      [title, summary, category, isLoaned, id]
     );
+
     res.json({ success: true, message: "Item updated successfully" });
   } catch (err) {
     console.error("Update Item Error:", err);
