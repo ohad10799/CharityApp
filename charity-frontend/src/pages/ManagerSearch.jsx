@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+// הסרנו את seedDatabase מהשורה הזו
 import { getManagerItems, addItem, updateItem, deleteItem } from "../api/api";
 import "./WelcomePage.css";
 
@@ -8,13 +9,14 @@ export default function ManagerSearch() {
   const [items, setItems] = useState([]);
   const [managerInfo, setManagerInfo] = useState(null);
 
-  // State לחיפוש וניהול המודאל
   const [searchTerm, setSearchTerm] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
 
-  // הטופס של הפריט
-  const [currentItem, setCurrentItem] = useState({ id: null, title: "", summary: "", category: "" });
+  // State לטופס
+  const [currentItem, setCurrentItem] = useState({ id: null, title: "", summary: "", category: "", isLoaned: false });
+
+  // נמחק ה-State של isSeeding
 
   useEffect(() => {
     const storedManager = localStorage.getItem("manager");
@@ -37,15 +39,29 @@ export default function ManagerSearch() {
     navigate("/manager-login");
   };
 
+  // נמחקה הפונקציה handleSeed
+
+  const handleToggleStatus = async (item) => {
+    const updatedItem = {
+      ...item,
+      isLoaned: !item.isloaned
+    };
+    await updateItem(item.id, updatedItem);
+    fetchItems(managerInfo.charity_id);
+  };
+
   const openAddModal = () => {
     setIsEditing(false);
-    setCurrentItem({ id: null, title: "", summary: "", category: "" });
+    setCurrentItem({ id: null, title: "", summary: "", category: "", isLoaned: false });
     setShowModal(true);
   };
 
   const openEditModal = (item) => {
     setIsEditing(true);
-    setCurrentItem(item);
+    setCurrentItem({
+      ...item,
+      isLoaned: item.isloaned
+    });
     setShowModal(true);
   };
 
@@ -67,7 +83,6 @@ export default function ManagerSearch() {
     fetchItems(managerInfo.charity_id);
   };
 
-  // Safe Filter - תיקון לקריסה
   const filteredItems = items.filter(item => {
     const term = searchTerm.toLowerCase();
     const title = (item.title || "").toLowerCase();
@@ -78,17 +93,15 @@ export default function ManagerSearch() {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "linear-gradient(to left, #2193b0, #6dd5ed)", // שיניתי כיוון גרדיאנט שיתאים ל-RTL
+      background: "linear-gradient(to left, #2193b0, #6dd5ed)",
       padding: "20px",
       fontFamily: "sans-serif",
-      // 👇 השינוי הגדול: יישור לימין לכל הדף 👇
       direction: "rtl",
       textAlign: "right"
     }}>
 
       <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
 
-        {/* כותרת עליונה */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px", borderBottom: "1px solid rgba(255,255,255,0.3)", paddingBottom: "15px" }}>
           <div>
             <h1 style={{ color: "#fff", margin: 0, textShadow: "0 2px 4px rgba(0,0,0,0.1)" }}>ניהול מלאי</h1>
@@ -96,18 +109,15 @@ export default function ManagerSearch() {
               מנהל: {managerInfo?.name} | גמ"ח: {managerInfo?.charity_id}
             </p>
           </div>
-          {/* הכפתור יהיה בצד שמאל בגלל ה-RTL */}
           <button onClick={handleLogout} className="btn" style={{ width: "auto", background: "#d9534f", padding: "8px 20px", border: "none", boxShadow: "0 4px 6px rgba(0,0,0,0.2)" }}>התנתק</button>
         </div>
 
-        {/* קישור לחיפוש לקוח */}
         <div style={{ marginBottom: "20px" }}>
              <Link to="/search" style={{ color: "#fff", fontWeight: "bold", textDecoration: "underline" }}>
                 ➔ מעבר לתצוגת חיפוש לקוח
              </Link>
         </div>
 
-        {/* סרגל כלים */}
         <div style={{ display: "flex", gap: "15px", marginBottom: "25px" }}>
           <input
             className="input-field"
@@ -116,33 +126,63 @@ export default function ManagerSearch() {
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{ margin: 0, flex: 1, boxShadow: "0 4px 6px rgba(0,0,0,0.1)" }}
           />
+
           <button className="btn" onClick={openAddModal} style={{ width: "auto", margin: 0, background: "#2ecc71", border: "none", boxShadow: "0 4px 6px rgba(0,0,0,0.1)" }}>
             + הוסף פריט
           </button>
+
+          {/* נמחק כפתור הקסם למילוי נתונים */}
         </div>
 
-        {/* רשימת הפריטים */}
         {filteredItems.length === 0 ? (
           <div style={{ textAlign: "center", marginTop: "50px", color: "rgba(255,255,255,0.8)" }}>
             <h3>אין פריטים להצגה</h3>
-            <p>הוסף פריטים חדשים או שנה את סינון החיפוש</p>
+            <p>הוסף פריטים חדשים לרשימה</p>
           </div>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
             {filteredItems.map((item) => (
               <div key={item.id} className="welcome-card" style={{ width: "100%", padding: "20px", textAlign: "right", position: "relative", margin: 0 }}>
+
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                   <h3 style={{ margin: "0 0 10px 0", color: "#2193b0" }}>{item.title}</h3>
-                  <span style={{ fontSize: "12px", background: "#f0f0f0", padding: "4px 8px", borderRadius: "10px", color: "#555" }}>
-                    {item.category}
+                  <span style={{
+                    fontSize: "12px",
+                    background: item.isloaned ? "#e74c3c" : "#2ecc71",
+                    color: "white",
+                    padding: "4px 8px",
+                    borderRadius: "10px",
+                    fontWeight: "bold"
+                  }}>
+                    {item.isloaned ? "הושאל" : "פנוי"}
                   </span>
+                </div>
+
+                <div style={{ marginBottom: "10px" }}>
+                    <span style={{ fontSize: "12px", background: "#f0f0f0", padding: "4px 8px", borderRadius: "10px", color: "#555" }}>
+                      {item.category}
+                    </span>
                 </div>
 
                 <p style={{ color: "#666", fontSize: "14px", height: "40px", overflow: "hidden", textOverflow: "ellipsis" }}>
                   {item.summary || "אין תיאור"}
                 </p>
 
-                <div style={{ display: "flex", gap: "10px", marginTop: "15px" }}>
+                <div style={{ display: "flex", gap: "10px", marginTop: "15px", flexWrap: "wrap" }}>
+                  <button
+                    className="btn"
+                    onClick={() => handleToggleStatus(item)}
+                    style={{
+                      margin: 0,
+                      background: item.isloaned ? "#2ecc71" : "#34495e",
+                      fontSize: "14px",
+                      padding: "8px",
+                      flex: "1 1 100%"
+                    }}
+                  >
+                    {item.isloaned ? "🔄 סמן כהוחזר (פנוי)" : "🤝 סמן כמושאל"}
+                  </button>
+
                   <button
                     className="btn"
                     onClick={() => openEditModal(item)}
@@ -163,7 +203,6 @@ export default function ManagerSearch() {
           </div>
         )}
 
-        {/* --- Modal --- */}
         {showModal && (
           <div style={{
             position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
@@ -204,6 +243,18 @@ export default function ManagerSearch() {
                   value={currentItem.summary}
                   onChange={(e) => setCurrentItem({...currentItem, summary: e.target.value})}
                 />
+
+                <div style={{ marginBottom: "15px", textAlign: "right" }}>
+                  <label style={{ fontWeight: "bold", color: "#555", display: "flex", alignItems: "center", gap: "10px" }}>
+                    <input
+                      type="checkbox"
+                      checked={currentItem.isLoaned}
+                      onChange={(e) => setCurrentItem({...currentItem, isLoaned: e.target.checked})}
+                      style={{ transform: "scale(1.5)" }}
+                    />
+                    הפריט מושאל כרגע
+                  </label>
+                </div>
 
                 <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
                   <button type="submit" className="btn" style={{ margin: 0, background: "#2193b0" }}>שמור</button>
