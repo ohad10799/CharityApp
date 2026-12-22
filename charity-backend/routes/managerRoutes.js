@@ -41,7 +41,7 @@ router.post('/register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const newManager = await pool.query(
-      'INSERT INTO managers (name, email, phone, passwordhash, charity_id) VALUES ($1, $2, $3, $4, $5) RETURNING *',
+      'INSERT INTO managers (name, email, phone, passwordhash, charity_id) VALUES ($1, $2, $3, $4, $5) RETURNING id, name, email, charity_id',
       [name, email, phone, hashedPassword, finalCharityId]
     );
 
