@@ -115,7 +115,7 @@ def run_test():
             print("⚠️ מנווט ידנית ללוגין...")
             driver.get(f"{BASE_URL}/manager-login")
 
-        # 6. הוספת פריט (עם התיקון לזיהוי השם)
+        # 6. הוספת פריט
         print("6. מוסיף פריט חדש...")
         add_btn = WebDriverWait(driver, 20).until(
             EC.element_to_be_clickable((By.XPATH, "//button[contains(text(), 'הוסף פריט')]"))
@@ -126,7 +126,7 @@ def run_test():
         time.sleep(1)
         item_title = f"פריט {rand_id}"
 
-        # 👇 התיקון הגדול: זיהוי ספציפי של האינפוט בתוך המודאל 👇
+        # זיהוי האינפוט בתוך המודאל
         print("   -> מזהה את שדה 'שם הפריט' בתוך המודאל...")
         # אסטרטגיה: מוצאים את כותרת המודאל ("הוספת פריט חדש") ואז מחפשים בתוכה את האינפוט
         try:

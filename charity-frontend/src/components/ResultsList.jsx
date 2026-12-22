@@ -6,7 +6,7 @@ import Spinner from './Spinner';
 export default function ResultsList({ query, category }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null); // 1. הוספת State לשגיאה
+  const [error, setError] = useState(null); // State לשגיאה
 
   useEffect(() => {
     const fetchData = async () => {
@@ -19,7 +19,7 @@ export default function ResultsList({ query, category }) {
         setItems(results || []);
       } catch (err) {
         console.error("Error fetching items:", err);
-        setError("אירעה שגיאה בטעינת הנתונים. נסה שוב מאוחר יותר."); // 2. שמירת השגיאה
+        setError("אירעה שגיאה בטעינת הנתונים. נסה שוב מאוחר יותר."); // שמירת השגיאה
       } finally {
         setLoading(false);
       }
@@ -30,7 +30,7 @@ export default function ResultsList({ query, category }) {
 
   if (loading) return <Spinner />;
 
-  // 3. תצוגת השגיאה למשתמש
+  // תצוגת השגיאה למשתמש
   if (error) {
     return <div style={{ color: 'red', textAlign: 'center', marginTop: '20px' }}>⚠️ {error}</div>;
   }

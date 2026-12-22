@@ -13,11 +13,9 @@ app.use("/api", authRoutes);
 const searchRoutes = require('./routes/search');
 app.use('/api', searchRoutes);
 
-// --- הוספה חדשה: ראוטים של מנהל ---
-// וודא שיצרת את הקובץ managerRoutes.js בתוך תיקיית routes
+// --- ראוטים של מנהל ---
 const managerRoutes = require('./routes/managerRoutes');
 app.use('/api/managers', managerRoutes);
-// זה אומר שכל פנייה שמתחילה ב /api/managers תלך לקובץ החדש שבנינו
 
 const PORT = process.env.PORT || 3000;
 

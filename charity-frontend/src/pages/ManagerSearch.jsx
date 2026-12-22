@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-// הסרנו את seedDatabase מהשורה הזו
 import { getManagerItems, addItem, updateItem, deleteItem } from "../api/api";
 import "./WelcomePage.css";
 
@@ -15,8 +14,6 @@ export default function ManagerSearch() {
 
   // State לטופס
   const [currentItem, setCurrentItem] = useState({ id: null, title: "", summary: "", category: "", isLoaned: false });
-
-  // נמחק ה-State של isSeeding
 
   useEffect(() => {
     const storedManager = localStorage.getItem("manager");
@@ -39,8 +36,6 @@ export default function ManagerSearch() {
     localStorage.removeItem("token");
     navigate("/manager-login");
   };
-
-  // נמחקה הפונקציה handleSeed
 
   const handleToggleStatus = async (item) => {
     const updatedItem = {
@@ -132,7 +127,6 @@ export default function ManagerSearch() {
             + הוסף פריט
           </button>
 
-          {/* נמחק כפתור הקסם למילוי נתונים */}
         </div>
 
         {filteredItems.length === 0 ? (

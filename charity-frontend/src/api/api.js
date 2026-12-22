@@ -30,7 +30,7 @@ export async function loginUser(data) {
   }
 }
 
-// --- עדכון פונקציית החיפוש הקיימת ---
+// --- חיפוש פריטים ---
 export async function searchAPI(filters) {
   const params = new URLSearchParams();
 
@@ -48,7 +48,7 @@ export async function searchAPI(filters) {
   }
 }
 
-// --- פונקציה חדשה: קבלת רשימת עמותות לסינון ---
+// --- קבלת רשימת עמותות לסינון ---
 export async function getCharitiesList() {
   try {
     const res = await fetch(`${API_BASE_URL}/api/charities-list`);
@@ -116,7 +116,7 @@ export const registerManager = async (userData) => {
   }
 };
 
-// פונקציה חדשה: שליפת פריטים לפי עמותה
+// שליפת פריטים לפי עמותה
 export const getManagerItems = async () => {
   try {
     const res = await managerFetch('/my-items');

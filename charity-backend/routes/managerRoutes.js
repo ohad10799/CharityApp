@@ -112,7 +112,6 @@ router.post('/add-item', requireManager, async (req, res) => {
 router.put('/update-item/:id', requireManager, async (req, res) => {
   try {
     const { id } = req.params;
-    // הוספנו את isLoaned לרשימת השדות
     const { title, summary, category, isLoaned } = req.body;
 
     // Update only if the item belongs to the manager's own charity

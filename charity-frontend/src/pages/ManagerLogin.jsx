@@ -29,11 +29,10 @@ export default function ManagerLogin() {
       // מעבר לדף הניהול החדש
       setTimeout(() => navigate("/manager-search"), 1000);
     } else {
-      // הוספתי חזרה את הטיפול בשגיאה (שיהיה שלם)
       setIsError(true);
       setMessage(result.error || "Login failed");
     }
-  }; // <--- זה היה חסר! סגירת הפונקציה handleSubmit
+  };
 
   return (
     <div className="welcome-container">

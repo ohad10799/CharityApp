@@ -219,7 +219,7 @@ export default function Search() {
               <h3 style={{ fontSize: "18px", color: "#333" }}>צור קשר להשאלה:</h3>
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
 
-                {/* 👇 השינוי כאן: הצגת המספר בכפתור 👇 */}
+                {/* הצגת מספר הטלפון בכפתור */}
                 {selectedItem.charity_phone && (
                    <a href={`tel:${selectedItem.charity_phone}`} className="btn" style={{ flex: 1, background: "#2ecc71", textDecoration: "none", textAlign: "center", direction: "ltr" }}>
                      📞 {selectedItem.charity_phone}

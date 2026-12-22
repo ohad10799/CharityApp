@@ -72,7 +72,6 @@ export default function ManagerRegister() {
           <input className="input-field" name="email" type="email" placeholder="Email Address" onChange={handleChange} required />
           <input className="input-field" name="password" type="password" placeholder="Password" onChange={handleChange} required />
 
-          {/* 👇👇👇 זה החלק שהיה חסר לך בתמונה 👇👇👇 */}
           <input
             className="input-field"
             name="charityId"
@@ -82,7 +81,6 @@ export default function ManagerRegister() {
             required
             disabled={showNewCharityForm}
           />
-          {/* 👆👆👆👆👆👆 */}
 
           {/* טופס עמותה חדשה - מופיע רק אם ה-ID לא נמצא */}
           {showNewCharityForm && (

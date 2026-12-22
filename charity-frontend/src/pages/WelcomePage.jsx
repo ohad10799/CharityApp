@@ -17,7 +17,6 @@ export default function WelcomePage() {
           אני לקוח
         </button>
 
-        {/* עדכנתי את הכפתור הזה שיהיה פעיל ויפנה ללוגין מנהל */}
         <button
           className="btn"
           onClick={() => navigate("/manager-login")}

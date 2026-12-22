@@ -18,7 +18,7 @@ router.get('/search', async (req, res) => {
   try {
     const { query, category, charityId, status } = req.query;
 
-    // 👇 התיקון החשוב: JOIN עם טבלת charities כדי לקבל את השם (title) 👇
+    // JOIN עם charities כדי לקבל את שם הגמ"ח ופרטי הקשר
     let sql = `
       SELECT i.*, c.title as charity_name, c.phone as charity_phone, c.email as charity_email
       FROM items i
