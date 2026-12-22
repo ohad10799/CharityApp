@@ -24,6 +24,7 @@ export default function ManagerLogin() {
 
       // שמירת פרטי המנהל בדפדפן כדי שנדע מי הוא בדף הבא
       localStorage.setItem("manager", JSON.stringify(result.data.manager));
+      localStorage.setItem("token", result.data.token);
 
       // מעבר לדף הניהול החדש
       setTimeout(() => navigate("/manager-search"), 1000);

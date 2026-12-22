@@ -60,6 +60,25 @@ export async function getCharitiesList() {
 }
 // --- פונקציות מנהל ---
 
+// Sends a manager request with the token that proves who the manager is
+const managerFetch = async (path, options = {}) => {
+  const response = await fetch(`${API_BASE_URL}/api/managers${path}`, {
+    ...options,
+    headers: {
+      ...options.headers,
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+  });
+
+  // The token is missing, invalid or expired: go back to the login page
+  if (response.status === 401) {
+    localStorage.removeItem("manager");
+    localStorage.removeItem("token");
+    window.location.href = "/manager-login";
+  }
+  return response;
+};
+
 export const loginManager = async (credentials) => {
   try {
     const response = await fetch(`${API_BASE_URL}/api/managers/login`, {
@@ -98,9 +117,9 @@ export const registerManager = async (userData) => {
 };
 
 // פונקציה חדשה: שליפת פריטים לפי עמותה
-export const getManagerItems = async (charityId) => {
+export const getManagerItems = async () => {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/managers/my-items?charityId=${charityId}`);
+    const res = await managerFetch('/my-items');
     if (!res.ok) throw new Error("Failed to fetch");
     return await res.json();
   } catch (error) {
@@ -112,7 +131,7 @@ export const getManagerItems = async (charityId) => {
 // הוספת פריט
 export const addItem = async (itemData) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/managers/add-item`, {
+    const response = await managerFetch('/add-item', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(itemData),
@@ -126,7 +145,7 @@ export const addItem = async (itemData) => {
 // עדכון פריט
 export const updateItem = async (id, itemData) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/managers/update-item/${id}`, {
+    const response = await managerFetch(`/update-item/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(itemData),
@@ -140,7 +159,7 @@ export const updateItem = async (id, itemData) => {
 // מחיקת פריט
 export const deleteItem = async (id) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/managers/delete-item/${id}`, {
+    const response = await managerFetch(`/delete-item/${id}`, {
       method: 'DELETE',
     });
     return await response.json();

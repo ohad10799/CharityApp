@@ -1,7 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const pool = require('../db');
+const requireManager = require('../middleware/requireManager');
 
 // --- הרשמת מנהל (Register) ---
 router.post('/register', async (req, res) => {
@@ -63,8 +65,16 @@ router.post('/login', async (req, res) => {
     const isMatch = await bcrypt.compare(password, manager.passwordhash);
     if (!isMatch) return res.status(400).json({ message: "Invalid email or password" });
 
+    // The signed token lets the manager prove who they are on later requests
+    const token = jwt.sign(
+      { managerId: manager.id, charityId: manager.charity_id },
+      process.env.JWT_SECRET,
+      { expiresIn: '8h' }
+    );
+
     res.json({
       success: true,
+      token,
       manager: { id: manager.id, name: manager.name, email: manager.email, charity_id: manager.charity_id }
     });
   } catch (error) {
@@ -74,11 +84,9 @@ router.post('/login', async (req, res) => {
 });
 
 // --- שליפת פריטים ---
-router.get('/my-items', async (req, res) => {
+router.get('/my-items', requireManager, async (req, res) => {
   try {
-    const { charityId } = req.query;
-    if (!charityId) return res.status(400).json({ error: "Missing charity ID" });
-    const result = await pool.query('SELECT * FROM items WHERE charityid = $1 ORDER BY id DESC', [charityId]);
+    const result = await pool.query('SELECT * FROM items WHERE charityid = $1 ORDER BY id DESC', [req.manager.charityId]);
     res.json(result.rows);
   } catch (err) {
     res.status(500).json({ error: "Server error" });
@@ -86,12 +94,12 @@ router.get('/my-items', async (req, res) => {
 });
 
 // --- הוספת פריט חדש ---
-router.post('/add-item', async (req, res) => {
+router.post('/add-item', requireManager, async (req, res) => {
   try {
-    const { title, summary, category, charityId } = req.body;
+    const { title, summary, category } = req.body;
     await pool.query(
       'INSERT INTO items (title, summary, category, charityid) VALUES ($1, $2, $3, $4)',
-      [title, summary, category, charityId]
+      [title, summary, category, req.manager.charityId]
     );
     res.json({ success: true, message: "Item added successfully" });
   } catch (err) {
@@ -101,16 +109,20 @@ router.post('/add-item', async (req, res) => {
 });
 
 // --- עדכון פריט קיים ---
-router.put('/update-item/:id', async (req, res) => {
+router.put('/update-item/:id', requireManager, async (req, res) => {
   try {
     const { id } = req.params;
     // הוספנו את isLoaned לרשימת השדות
     const { title, summary, category, isLoaned } = req.body;
 
-    await pool.query(
-      'UPDATE items SET title = $1, summary = $2, category = $3, isloaned = $4 WHERE id = $5',
-      [title, summary, category, isLoaned, id]
+    // Update only if the item belongs to the manager's own charity
+    const result = await pool.query(
+      'UPDATE items SET title = $1, summary = $2, category = $3, isloaned = $4 WHERE id = $5 AND charityid = $6',
+      [title, summary, category, isLoaned, id, req.manager.charityId]
     );
+    if (result.rowCount === 0) {
+      return res.status(404).json({ message: "Item not found" });
+    }
 
     res.json({ success: true, message: "Item updated successfully" });
   } catch (err) {
@@ -120,10 +132,17 @@ router.put('/update-item/:id', async (req, res) => {
 });
 
 // --- מחיקת פריט ---
-router.delete('/delete-item/:id', async (req, res) => {
+router.delete('/delete-item/:id', requireManager, async (req, res) => {
   try {
     const { id } = req.params;
-    await pool.query('DELETE FROM items WHERE id = $1', [id]);
+    // Delete only if the item belongs to the manager's own charity
+    const result = await pool.query(
+      'DELETE FROM items WHERE id = $1 AND charityid = $2',
+      [id, req.manager.charityId]
+    );
+    if (result.rowCount === 0) {
+      return res.status(404).json({ message: "Item not found" });
+    }
     res.json({ success: true, message: "Item deleted successfully" });
   } catch (err) {
     console.error("Delete Item Error:", err);
