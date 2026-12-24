@@ -132,6 +132,8 @@ The code contains no passwords or keys. The backend reads them from environment 
 
 To change the database password, reset it in Supabase, update `DATABASE_URL` on Render, and redeploy the backend. Changing `JWT_SECRET` logs out every manager, because existing tokens no longer verify.
 
+An early commit contained the database password by mistake. It was moved to an environment variable, and the password was replaced in December 2026.
+
 ## Tests
 
 The `tests` folder has five Selenium end-to-end tests written in Python. Each one opens Chrome and uses the site the way a person would:
