@@ -12,12 +12,11 @@ export default function WelcomePage() {
 
         <button
           className="btn"
-          onClick={() => navigate("/login")}
+          onClick={() => navigate("/search")}
         >
           אני לקוח
         </button>
 
-        {/* עדכנתי את הכפתור הזה שיהיה פעיל ויפנה ללוגין מנהל */}
         <button
           className="btn"
           onClick={() => navigate("/manager-login")}

@@ -10,7 +10,7 @@ import CharityDetails from "./pages/CharityDetails";
 // דפים של המנהל
 import ManagerLogin from "./pages/ManagerLogin";
 import ManagerRegister from "./pages/ManagerRegister";
-import ManagerSearch from "./pages/ManagerSearch"; // <-- הוספנו את זה (1)
+import ManagerSearch from "./pages/ManagerSearch";
 
 function App() {
   return (
@@ -28,7 +28,7 @@ function App() {
         <Route path="/manager-register" element={<ManagerRegister />} />
 
         {/* הדף החדש של המנהל אחרי התחברות */}
-        <Route path="/manager-search" element={<ManagerSearch />} /> {/* <-- הוספנו את זה (2) */}
+        <Route path="/manager-search" element={<ManagerSearch />} />
 
       </Routes>
     </Router>

@@ -24,15 +24,15 @@ export default function ManagerLogin() {
 
       // שמירת פרטי המנהל בדפדפן כדי שנדע מי הוא בדף הבא
       localStorage.setItem("manager", JSON.stringify(result.data.manager));
+      localStorage.setItem("token", result.data.token);
 
       // מעבר לדף הניהול החדש
       setTimeout(() => navigate("/manager-search"), 1000);
     } else {
-      // הוספתי חזרה את הטיפול בשגיאה (שיהיה שלם)
       setIsError(true);
       setMessage(result.error || "Login failed");
     }
-  }; // <--- זה היה חסר! סגירת הפונקציה handleSubmit
+  };
 
   return (
     <div className="welcome-container">

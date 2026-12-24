@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-// הסרנו את seedDatabase מהשורה הזו
 import { getManagerItems, addItem, updateItem, deleteItem } from "../api/api";
 import "./WelcomePage.css";
 
@@ -16,8 +15,6 @@ export default function ManagerSearch() {
   // State לטופס
   const [currentItem, setCurrentItem] = useState({ id: null, title: "", summary: "", category: "", isLoaned: false });
 
-  // נמחק ה-State של isSeeding
-
   useEffect(() => {
     const storedManager = localStorage.getItem("manager");
     if (!storedManager) {
@@ -26,20 +23,19 @@ export default function ManagerSearch() {
     }
     const parsedManager = JSON.parse(storedManager);
     setManagerInfo(parsedManager);
-    fetchItems(parsedManager.charity_id);
+    fetchItems();
   }, []);
 
-  const fetchItems = async (charityId) => {
-    const data = await getManagerItems(charityId);
+  const fetchItems = async () => {
+    const data = await getManagerItems();
     setItems(data);
   };
 
   const handleLogout = () => {
     localStorage.removeItem("manager");
+    localStorage.removeItem("token");
     navigate("/manager-login");
   };
-
-  // נמחקה הפונקציה handleSeed
 
   const handleToggleStatus = async (item) => {
     const updatedItem = {
@@ -47,7 +43,7 @@ export default function ManagerSearch() {
       isLoaned: !item.isloaned
     };
     await updateItem(item.id, updatedItem);
-    fetchItems(managerInfo.charity_id);
+    fetchItems();
   };
 
   const openAddModal = () => {
@@ -68,7 +64,7 @@ export default function ManagerSearch() {
   const handleDelete = async (id) => {
     if (window.confirm("האם אתה בטוח שברצונך למחוק פריט זה?")) {
       await deleteItem(id);
-      fetchItems(managerInfo.charity_id);
+      fetchItems();
     }
   };
 
@@ -77,10 +73,10 @@ export default function ManagerSearch() {
     if (isEditing) {
       await updateItem(currentItem.id, currentItem);
     } else {
-      await addItem({ ...currentItem, charityId: managerInfo.charity_id });
+      await addItem(currentItem);
     }
     setShowModal(false);
-    fetchItems(managerInfo.charity_id);
+    fetchItems();
   };
 
   const filteredItems = items.filter(item => {
@@ -131,7 +127,6 @@ export default function ManagerSearch() {
             + הוסף פריט
           </button>
 
-          {/* נמחק כפתור הקסם למילוי נתונים */}
         </div>
 
         {filteredItems.length === 0 ? (
