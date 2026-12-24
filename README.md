@@ -22,6 +22,7 @@ The interface is in Hebrew (right-to-left).
 ## Features
 
 **For people looking for an item**
+- No account needed: the search page is open to everyone.
 - Search by free text, and filter by category, charity and status (available or loaned).
 - Open an item to see its full description and the charity's phone number and email.
 
@@ -129,7 +130,7 @@ The `tests` folder has five Selenium end-to-end tests written in Python. Each on
 | `test_manager_flow.py` | Manager registration with a new charity, login, and adding an item |
 | `test_manager_edit.py` | Editing an item |
 | `test_manager_delete.py` | Deleting an item, including the confirmation dialog |
-| `test_client_search.py` | Customer registration, login and search |
+| `test_client_search.py` | Entering as a customer and searching for an item, without logging in |
 | `test_client_contact.py` | Opening an item and seeing the charity's contact details |
 
 ```bash
@@ -137,13 +138,14 @@ pip install selenium webdriver-manager
 python tests/test_manager_flow.py
 ```
 
-The tests run against the live site (`BASE_URL` at the top of each file) and create test accounts and items there.
+The tests run against the live site (`BASE_URL` at the top of each file). The manager tests create test accounts and items there.
 
 ## Known limitations
 
 - Anyone can register as a manager of an existing charity by entering its id. A real system would need an invitation or an approval step.
 - Loans are arranged outside the app: the customer contacts the charity, and the manager marks the item as loaned.
 - `CharityDetails.jsx`, `BorrowModal.jsx` and the `charities.js` and `items.js` routes are an unfinished charity page and borrow flow. They are not connected to the running server.
+- Customer register and login pages exist (`/register`, `/login`) but the welcome page does not link to them, because searching needs no account. They are a base for personal features such as reservations.
 - The tests are not yet configurable to run against a local copy.
 
 ## Team

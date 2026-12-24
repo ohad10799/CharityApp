@@ -12,7 +12,7 @@ export default function WelcomePage() {
 
         <button
           className="btn"
-          onClick={() => navigate("/login")}
+          onClick={() => navigate("/search")}
         >
           אני לקוח
         </button>
