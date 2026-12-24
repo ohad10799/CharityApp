@@ -121,6 +121,17 @@ npm start
 
 Open http://localhost:3001.
 
+## Secrets
+
+The code contains no passwords or keys. The backend reads them from environment variables: `charity-backend/.env` locally (ignored by git), and the backend service's Environment settings on Render.
+
+| Variable | What it is |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string, including the database password |
+| `JWT_SECRET` | Signs the manager tokens |
+
+To change the database password, reset it in Supabase, update `DATABASE_URL` on Render, and redeploy the backend. Changing `JWT_SECRET` logs out every manager, because existing tokens no longer verify.
+
 ## Tests
 
 The `tests` folder has five Selenium end-to-end tests written in Python. Each one opens Chrome and uses the site the way a person would:
